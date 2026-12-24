@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal nutrition, diet program, and body-weight goal profile for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "currentWeightKg": {
+          "type": "number"
+        },
+        "targetWeightKg": {
+          "type": "number"
+        },
+        "startWeightKg": {
+          "type": "number"
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "age": {
+          "type": "integer"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["sedentary", "light", "moderate", "active", "athlete"]
+        },
+        "dietProgramId": {
+          "type": "string",
+          "enum": ["balanced_cut", "high_protein", "low_carb", "maintenance", "lean_bulk"]
+        },
+        "dailyCalorieTarget": {
+          "type": "integer"
+        },
+        "proteinTargetG": {
+          "type": "integer"
+        },
+        "carbsTargetG": {
+          "type": "integer"
+        },
+        "fatTargetG": {
+          "type": "integer"
+        },
+        "waterTargetMl": {
+          "type": "integer"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["id", "en", "ms", "es", "ja"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "currentWeightKg",
+        "targetWeightKg",
+        "startWeightKg",
+        "heightCm",
+        "age",
+        "gender",
+        "activityLevel",
+        "dietProgramId",
+        "dailyCalorieTarget",
+        "proteinTargetG",
+        "carbsTargetG",
+        "fatTargetG",
+        "waterTargetMl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Logged food item with macro-nutrient breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "portion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "calories": {
+          "type": "number"
+        },
+        "proteinG": {
+          "type": "number"
+        },
+        "carbsG": {
+          "type": "number"
+        },
+        "fatG": {
+          "type": "number"
+        },
+        "fiberG": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["scan", "manual", "recipe", "seed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "mealType",
+        "name",
+        "portion",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "fiberG",
+        "source",
+        "createdAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed exercise or workout session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["jogging", "walking", "cycling", "strength", "hiit", "swimming", "yoga"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "durationMin": {
+          "type": "integer"
+        },
+        "caloriesBurned": {
+          "type": "integer"
+        },
+        "intensity": {
+          "type": "string",
+          "enum": ["low", "moderate", "high"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "type",
+        "title",
+        "durationMin",
+        "caloriesBurned",
+        "intensity",
+        "notes",
+        "createdAt"
+      ]
+    },
+    "WeightLog": {
+      "title": "WeightLog",
+      "description": "Periodic body weight measurement entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "date", "weightKg", "note", "createdAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "Configurable meal, workout, hydration, or weigh-in reminder.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["meal", "workout", "hydration", "weighin"]
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "aiNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "category", "time", "enabled", "aiNote", "createdAt"]
+    },
+    "SavedRecipe": {
+      "title": "SavedRecipe",
+      "description": "Saved healthy diet recipe with macro breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "prepMinutes": {
+          "type": "integer"
+        },
+        "calories": {
+          "type": "integer"
+        },
+        "proteinG": {
+          "type": "integer"
+        },
+        "carbsG": {
+          "type": "integer"
+        },
+        "fatG": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "ingredients": {
+          "type": "array"
+        },
+        "steps": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "mealType",
+        "prepMinutes",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "summary",
+        "ingredients",
+        "steps",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User nutrition profile and diet goal targets."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "User food logs."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "User workout logs."
+    },
+    "/users/{userId}/weightLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WeightLog" },
+      "description": "User body weight tracking entries."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderItem" },
+      "description": "User meal, workout, and hydration reminders."
+    },
+    "/users/{userId}/savedRecipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SavedRecipe" },
+      "description": "User saved healthy diet recipes."
+    }
+  }
+}

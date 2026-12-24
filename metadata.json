@@ -1,0 +1,10 @@
+{
+  "name": "Avera",
+  "description": "Studio kontrol nutrisi, pemindai gizi makanan AI, program diet \u0026 latihan, resep sehat, pengingat cerdas, dan grafik perkembangan berat badan.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
